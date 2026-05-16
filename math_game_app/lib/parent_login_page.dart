@@ -9,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'parent_register_page.dart';
 
 import 'parent_home_page.dart';
-
+import 'api_constants.dart';
 class ParentLoginPage extends StatefulWidget {
 
   const ParentLoginPage({super.key});
@@ -57,7 +57,7 @@ class _ParentLoginPageState
       final response = await http.post(
 
         Uri.parse(
-          "http://192.168.8.105:8000/parent/login",
+          "${ApiConstants.baseUrl}/parent/login",
         ),
 
         headers: {

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-
+import 'api_constants.dart';
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
 
@@ -29,7 +29,7 @@ class _RegisterPageState extends State<RegisterPage> {
     try {
 
       final response = await http.post(
-        Uri.parse("http://192.168.8.105:8000/register"),
+        Uri.parse("${ApiConstants.baseUrl}/register"),
 
         headers: {
           "Content-Type": "application/json",

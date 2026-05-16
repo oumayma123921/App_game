@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../api_constants.dart';
 
 class EcoMemoryGame extends StatefulWidget {
   const EcoMemoryGame({super.key});
@@ -252,7 +253,7 @@ class _EcoMemoryGameState extends State<EcoMemoryGame> {
       final response = await http.post(
 
         Uri.parse(
-          "http://192.168.8.105:8000/save-session",
+          "${ApiConstants.baseUrl}/save-session",
         ),
 
         headers: {

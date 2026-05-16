@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'kids_home_page.dart';
 import 'register_page.dart';
-
+import 'api_constants.dart';
 class LoginPage extends StatefulWidget {
   final String userType;
 
@@ -47,7 +47,7 @@ class _LoginPageState extends State<LoginPage> {
     try {
 
       final response = await http.post(
-        Uri.parse("http://192.168.8.105:8000/login"),
+        Uri.parse("${ApiConstants.baseUrl}/login"),
 
         headers: {
           "Content-Type": "application/json",

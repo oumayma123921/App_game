@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'api_constants.dart';
 
 class UserProfilePage extends StatefulWidget {
 
@@ -93,7 +94,7 @@ class _UserProfilePageState
       final response = await http.get(
 
         Uri.parse(
-          "http://192.168.8.105:8000/child-parents/$childId",
+          "${ApiConstants.baseUrl}/child-parents/$childId",
         ),
       );
 

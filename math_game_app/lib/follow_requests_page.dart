@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../api_constants.dart';
+
 class FollowRequestsPage extends StatefulWidget {
 
   const FollowRequestsPage({super.key});
@@ -46,7 +48,7 @@ class _FollowRequestsPageState
       final response = await http.get(
 
         Uri.parse(
-          "http://192.168.8.105:8000/child-follow-requests/$childId",
+          "${ApiConstants.baseUrl}/child-follow-requests/$childId",
         ),
       );
 
@@ -91,7 +93,7 @@ class _FollowRequestsPageState
       final response = await http.post(
 
         Uri.parse(
-          "http://192.168.8.105:8000/accept-follow-request",
+          "${ApiConstants.baseUrl}/accept-follow-request",
         ),
 
         headers: {
@@ -146,7 +148,7 @@ class _FollowRequestsPageState
       final response = await http.post(
 
         Uri.parse(
-          "http://192.168.8.105:8000/reject-follow-request",
+          "${ApiConstants.baseUrl}/reject-follow-request",
         ),
 
         headers: {

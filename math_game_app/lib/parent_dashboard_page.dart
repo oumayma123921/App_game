@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'api_constants.dart';
+
 class ParentDashboardPage extends StatefulWidget {
   const ParentDashboardPage({super.key});
 
@@ -43,7 +45,7 @@ class _ParentDashboardPageState
 
       final response = await http.get(
         Uri.parse(
-          "http://192.168.8.105:8000/parent-dashboard/$parentId",
+          "${ApiConstants.baseUrl}/parent-dashboard/$parentId",
         ),
       );
 

@@ -13,7 +13,6 @@ from passlib.context import CryptContext
 from datetime import datetime, timezone, timedelta
 
 from jose import jwt
-
 import random
 
 # ============================================================

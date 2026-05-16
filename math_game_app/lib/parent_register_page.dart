@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'api_constants.dart';
 
 class ParentRegisterPage extends StatefulWidget {
 
@@ -38,7 +39,7 @@ class _ParentRegisterPageState
       final response = await http.post(
 
         Uri.parse(
-          "http://192.168.8.105:8000/parent/register",
+          "${ApiConstants.baseUrl}/parent/register",
         ),
 
         headers: {

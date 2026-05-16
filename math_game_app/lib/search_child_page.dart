@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'api_constants.dart';
 class SearchChildPage extends StatefulWidget {
 
   const SearchChildPage({super.key});
@@ -43,7 +43,7 @@ class _SearchChildPageState
       final response = await http.get(
 
         Uri.parse(
-          "http://192.168.8.105:8000/search-child?query=${_searchController.text}",
+          "${ApiConstants.baseUrl}/search-child?query=${_searchController.text}",
         ),
       );
 
@@ -113,7 +113,7 @@ class _SearchChildPageState
       final response = await http.post(
 
         Uri.parse(
-          "http://192.168.8.105:8000/send-follow-request",
+          "${ApiConstants.baseUrl}/send-follow-request",
         ),
 
         headers: {
